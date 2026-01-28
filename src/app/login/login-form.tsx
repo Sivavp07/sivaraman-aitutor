@@ -51,7 +51,7 @@ export function LoginForm() {
     <Card className="w-full mt-8">
       <form onSubmit={handleSubmit}>
         <CardHeader>
-          <CardTitle>Log In</CardTitle>
+          <CardTitle className="uppercase bg-gradient-to-r from-primary to-accent text-transparent bg-clip-text">Log In</CardTitle>
           <CardDescription>
             Access your TutorLink dashboard.
           </CardDescription>
