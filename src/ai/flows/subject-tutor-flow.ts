@@ -24,7 +24,7 @@ const SubjectTutorOutputSchema = z.object({
   text: z.string().optional().describe('The textual response from the AI tutor.'),
   imageUrl: z.string().optional().describe('The data URI of a generated image, if one was requested.'),
 });
-export type SubjectTutorOutput = z.infer<typeof SubjectTutorOutputSchema>;
+type SubjectTutorOutput = z.infer<typeof SubjectTutorOutputSchema>;
 
 export async function subjectTutor(
   input: SubjectTutorInput
@@ -44,6 +44,9 @@ const createImage = ai.defineTool(
       model: 'googleai/imagen-4.0-fast-generate-001',
       prompt,
     });
+    if (!media) {
+      throw new Error('Image generation failed to produce media.');
+    }
     return media.url;
   }
 );
@@ -78,6 +81,11 @@ const subjectTutorFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await prompt(input);
-    return output!;
+    if (!output) {
+      return {
+        text: "I'm sorry, I seem to be having trouble processing that. Please try rephrasing your question.",
+      };
+    }
+    return output;
   }
 );

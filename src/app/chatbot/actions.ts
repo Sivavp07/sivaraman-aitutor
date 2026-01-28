@@ -1,10 +1,15 @@
 "use server";
 
-import { subjectTutor, type SubjectTutorOutput } from "@/ai/flows/subject-tutor-flow";
+import { subjectTutor } from "@/ai/flows/subject-tutor-flow";
 
 export interface ChatMessage {
   role: 'user' | 'model';
   message: string;
+  imageUrl?: string;
+}
+
+export interface SubjectTutorOutput {
+  text?: string;
   imageUrl?: string;
 }
 
