@@ -3,8 +3,6 @@
  * @fileOverview An AI-powered tutor matching flow.
  *
  * - aiPoweredTutorMatch - A function that matches students with tutors based on their learning style, personality, and academic needs.
- * - AIPoweredTutorMatchInput - The input type for the aiPoweredTutorMatch function.
- * - AIPoweredTutorMatchOutput - The return type for the aiPoweredTutorMatch function.
  */
 
 import {ai} from '@/ai/genkit';
@@ -18,13 +16,13 @@ const AIPoweredTutorMatchInputSchema = z.object({
   academicNeeds: z.string().describe('The specific academic needs of the student.'),
   subject: z.string().describe('The subject the student needs tutoring in.'),
 });
-export type AIPoweredTutorMatchInput = z.infer<typeof AIPoweredTutorMatchInputSchema>;
+type AIPoweredTutorMatchInput = z.infer<typeof AIPoweredTutorMatchInputSchema>;
 
 const AIPoweredTutorMatchOutputSchema = z.object({
   tutorName: z.string().describe('The name of the matched tutor.'),
   tutorProfile: z.string().describe('A description of the tutor and why they are a good match.'),
 });
-export type AIPoweredTutorMatchOutput = z.infer<typeof AIPoweredTutorMatchOutputSchema>;
+type AIPoweredTutorMatchOutput = z.infer<typeof AIPoweredTutorMatchOutputSchema>;
 
 export async function aiPoweredTutorMatch(
   input: AIPoweredTutorMatchInput

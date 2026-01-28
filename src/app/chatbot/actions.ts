@@ -1,6 +1,6 @@
 "use server";
 
-import { subjectTutor, type SubjectTutorInput } from "@/ai/flows/subject-tutor-flow";
+import { subjectTutor } from "@/ai/flows/subject-tutor-flow";
 
 export interface ChatMessage {
   role: 'user' | 'model';
@@ -8,7 +8,11 @@ export interface ChatMessage {
 }
 
 export async function askTutor(
-  input: SubjectTutorInput
+  input: {
+    subject: string;
+    history: ChatMessage[];
+    question: string;
+  }
 ): Promise<string> {
     // The input will be validated by the Genkit flow.
     const response = await subjectTutor(input);

@@ -3,8 +3,6 @@
  * @fileOverview An AI-powered subject tutor flow.
  *
  * - subjectTutor - A function that provides tutoring on a specific subject.
- * - SubjectTutorInput - The input type for the subjectTutor function.
- * - SubjectTutorOutput - The return type for the subjectTutor function.
  */
 
 import {ai} from '@/ai/genkit';
@@ -20,10 +18,10 @@ const SubjectTutorInputSchema = z.object({
   history: z.array(ChatMessageSchema).describe('The chat history.'),
   question: z.string().describe('The user\'s question.'),
 });
-export type SubjectTutorInput = z.infer<typeof SubjectTutorInputSchema>;
+type SubjectTutorInput = z.infer<typeof SubjectTutorInputSchema>;
 
 const SubjectTutorOutputSchema = z.string().describe("The AI's response.");
-export type SubjectTutorOutput = z.infer<typeof SubjectTutorOutputSchema>;
+type SubjectTutorOutput = z.infer<typeof SubjectTutorOutputSchema>;
 
 export async function subjectTutor(
   input: SubjectTutorInput
