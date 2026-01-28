@@ -39,11 +39,7 @@ You must only answer questions related to {{{subject}}}. If the user asks about 
 
 Here is the conversation history:
 {{#each history}}
-{{#if (eq this.role 'user')}}
-User: {{{this.message}}}
-{{else}}
-AI: {{{this.message}}}
-{{/if}}
+{{this.role}}: {{{this.message}}}
 {{/each}}
 
 User's new question: {{{question}}}
