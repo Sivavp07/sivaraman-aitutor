@@ -1,8 +1,15 @@
+'use client';
+
 import Link from "next/link";
-import { BookOpenCheck, Bot, LayoutDashboard, Search } from "lucide-react";
+import { BookOpenCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useUser } from "@/firebase";
+import { UserNav } from "@/components/auth/user-nav";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Header() {
+  const { user, isUserLoading } = useUser();
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-14 max-w-screen-2xl items-center">
@@ -33,8 +40,20 @@ export default function Header() {
           </Link>
         </nav>
         <div className="flex flex-1 items-center justify-end space-x-2">
-          <Button variant="ghost">Log In</Button>
-          <Button className="bg-accent text-accent-foreground hover:bg-accent/90">Sign Up</Button>
+          {isUserLoading ? (
+             <Skeleton className="h-8 w-20" />
+          ) : user ? (
+            <UserNav />
+          ) : (
+            <>
+              <Button variant="ghost" asChild>
+                <Link href="/login">Log In</Link>
+              </Button>
+              <Button asChild className="bg-accent text-accent-foreground hover:bg-accent/90">
+                <Link href="/signup">Sign Up</Link>
+              </Button>
+            </>
+          )}
         </div>
       </div>
     </header>

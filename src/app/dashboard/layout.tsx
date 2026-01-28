@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import React from 'react';
 import {
   BarChart2,
   BookCopy,
@@ -21,7 +22,8 @@ import {
   SidebarTrigger,
   SidebarInset,
 } from "@/components/ui/sidebar";
-import { Button } from "@/components/ui/button";
+import { useUser } from "@/firebase";
+import { UserNav } from "@/components/auth/user-nav";
 
 const menuItems = [
   { href: "/dashboard", label: "Progress", icon: BarChart2 },
@@ -36,6 +38,25 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const { user, isUserLoading } = useUser();
+
+  React.useEffect(() => {
+    if (!isUserLoading && !user) {
+      router.push('/login');
+    }
+  }, [user, isUserLoading, router]);
+
+  if (isUserLoading || !user) {
+    return (
+      <div className="flex h-screen w-full items-center justify-center">
+        <div className="flex flex-col items-center gap-4">
+           <LayoutDashboard className="h-12 w-12 text-muted-foreground animate-pulse" />
+           <p className="text-muted-foreground">Loading dashboard...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <SidebarProvider>
@@ -76,7 +97,7 @@ export default function DashboardLayout({
             <div className="hidden md:block">
               <h1 className="text-2xl font-bold font-headline">Student Dashboard</h1>
             </div>
-            <Button variant="outline">Log Out</Button>
+            <UserNav />
           </div>
           {children}
         </div>
