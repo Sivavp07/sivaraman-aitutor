@@ -1,3 +1,100 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "tutor-1",
+      "description": "Portrait of a friendly female tutor.",
+      "imageUrl": "https://images.unsplash.com/photo-1546961329-78bef0414d7c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2OTUxMzQyMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "tutor-2",
+      "description": "Portrait of a male tutor in a library.",
+      "imageUrl": "https://images.unsplash.com/photo-1636377985931-898218afd306?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3Njk1MzA5ODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "tutor-3",
+      "description": "Portrait of a smiling female tutor.",
+      "imageUrl": "https://images.unsplash.com/photo-1535295972055-1c762f4483e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3b21hbiUyMHNtaWxlfGVufDB8fHx8MTc2OTU4NTQ5OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman smile"
+    },
+    {
+      "id": "tutor-4",
+      "description": "Portrait of a confident male tutor.",
+      "imageUrl": "https://images.unsplash.com/photo-1644718847151-3c39a95cf732?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtYW4lMjBjb25maWRlbnR8ZW58MHx8fHwxNzY5NTk2NDU5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man confident"
+    },
+    {
+      "id": "tutor-5",
+      "description": "Portrait of a young tutor with glasses.",
+      "imageUrl": "https://images.unsplash.com/photo-1595533452504-27d7bf483389?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwZXJzb24lMjBnbGFzc2VzfGVufDB8fHx8MTc2OTU4NzQ4Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person glasses"
+    },
+    {
+      "id": "tutor-6",
+      "description": "Portrait of a tutor in front of a chalkboard.",
+      "imageUrl": "https://images.unsplash.com/photo-1509869175650-a1d97972541a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx0ZWFjaGVyJTIwY2hhbGtib2FyZHxlbnwwfHx8fDE3Njk1OTY0NTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "teacher chalkboard"
+    },
+    {
+      "id": "student-1",
+      "description": "Avatar of a student.",
+      "imageUrl": "https://images.unsplash.com/photo-1729824186570-4d4aede00043?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHVkZW50JTIwYXZhdGFyfGVufDB8fHx8MTc2OTUzNDc5MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "student avatar"
+    },
+    {
+      "id": "student-2",
+      "description": "Avatar of a student.",
+      "imageUrl": "https://images.unsplash.com/photo-1635194936300-08a36d3a90de?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzdHVkZW50JTIwYXZhdGFyfGVufDB8fHx8MTc2OTUzNDc5MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "student avatar"
+    },
+    {
+      "id": "student-3",
+      "description": "Avatar of a student.",
+      "imageUrl": "https://images.unsplash.com/photo-1729821728830-068bbff90645?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3R1ZGVudCUyMGF2YXRhcnxlbnwwfHx8fDE3Njk1MzQ3OTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "student avatar"
+    },
+    {
+      "id": "tutor-profile-1",
+      "description": "Large profile picture for a tutor.",
+      "imageUrl": "https://images.unsplash.com/photo-1655249481446-25d575f1c054?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d29tYW4lMjBwcm9mZXNzaW9uYWx8ZW58MHx8fHwxNzY5NTYwNjE2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman professional"
+    },
+    {
+      "id": "tutor-profile-2",
+      "description": "Large profile picture for a tutor.",
+      "imageUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtYW4lMjBwcm9mZXNzaW9uYWx8ZW58MHx8fHwxNzY5NTYxOTgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man professional"
+    },
+    {
+      "id": "tutor-profile-3",
+      "description": "Large profile picture for a tutor.",
+      "imageUrl": "https://images.unsplash.com/photo-1544717305-2782549b5136?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3b21hbiUyMHRlYWNoZXJ8ZW58MHx8fHwxNzY5NTA2MjMxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman teacher"
+    },
+    {
+      "id": "tutor-profile-4",
+      "description": "Large profile picture for a tutor.",
+      "imageUrl": "https://images.unsplash.com/photo-1636581563713-5ead3fb53a80?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bWFuJTIwdGVhY2hlcnxlbnwwfHx8fDE3Njk1NDExNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man teacher"
+    },
+    {
+      "id": "tutor-profile-5",
+      "description": "Large profile picture for a tutor.",
+      "imageUrl": "https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwZXJzb24lMjBzbWlsaW5nfGVufDB8fHx8MTc2OTQ5NTY2MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person smiling"
+    },
+    {
+      "id": "tutor-profile-6",
+      "description": "Large profile picture for a tutor.",
+      "imageUrl": "https://images.unsplash.com/photo-1646307797671-10bbc3fbdac3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGVyc29uJTIwbGlicmFyeXxlbnwwfHx8fDE3Njk1ODU5Njd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person library"
+    },
+    {
+      "id": "hero-image",
+      "description": "A student and a tutor collaborating.",
+      "imageUrl": "https://images.unsplash.com/photo-1565598494553-5685d762031c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0dXRvcmluZyUyMGNvbGxhYm9yYXRpb258ZW58MHx8fHwxNzY5NTk2NDU5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tutoring collaboration"
+    }
+  ]
 }
