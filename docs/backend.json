@@ -1,0 +1,72 @@
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user profile in the TutorLink application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user profile."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The first name of the user."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The last name of the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the user.",
+          "format": "email"
+        },
+        "isTutor": {
+          "type": "boolean",
+          "description": "Indicates whether the user is a tutor (true) or a student (false)."
+        },
+        "profilePictureUrl": {
+          "type": "string",
+          "description": "URL of the user's profile picture.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "firstName",
+        "lastName",
+        "email",
+        "isTutor"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores user profile information.  Path-based ownership ensures that only the authenticated user can access their own profile.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user, matching the Firebase Auth UID."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to support user authentication and profile management for the TutorLink application. It prioritizes security and scalability by adhering to the principles of Authorization Independence, Structural Segregation, and Access Modeling. Specifically, user profiles are stored in a dedicated collection (`/users/{userId}`) using path-based ownership, ensuring each user can only access their own profile data. This structure avoids hierarchical authorization dependencies, simplifying security rules and enabling atomic operations.  The structure explicitly enforces that users must be authenticated to create or read their own profiles.\n\nThis design supports the required QAPs because of the path based ownership, combined with a homogeneous security posture, which makes listing operations simple and secure. Only the user should be able to read their own profile, and with the proposed structure this is easily achieved in rules. Specifically, an authenticated user's id must match the `{userId}` path segment."
+  }
+}
