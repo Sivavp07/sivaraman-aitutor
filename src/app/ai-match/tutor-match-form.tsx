@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState, useFormStatus, useEffect } from 'react';
 import { getTutorMatch, type FormState } from './actions';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -10,7 +10,6 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { subjects } from '@/lib/data';
 import { Bot, Loader2, Sparkles, UserCircle } from 'lucide-react';
-import { useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 
 function SubmitButton() {
@@ -25,7 +24,7 @@ function SubmitButton() {
 
 export function TutorMatchForm() {
   const initialState: FormState = { message: '' };
-  const [state, formAction] = useFormState(getTutorMatch, initialState);
+  const [state, formAction] = useActionState(getTutorMatch, initialState);
   const { toast } = useToast();
   
   useEffect(() => {
