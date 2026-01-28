@@ -15,14 +15,14 @@ const ChatMessageSchema = z.object({
     message: z.string(),
 });
 
-export const SubjectTutorInputSchema = z.object({
+const SubjectTutorInputSchema = z.object({
   subject: z.string().describe('The subject for the tutoring session.'),
   history: z.array(ChatMessageSchema).describe('The chat history.'),
   question: z.string().describe('The user\'s question.'),
 });
 export type SubjectTutorInput = z.infer<typeof SubjectTutorInputSchema>;
 
-export const SubjectTutorOutputSchema = z.string().describe("The AI's response.");
+const SubjectTutorOutputSchema = z.string().describe("The AI's response.");
 export type SubjectTutorOutput = z.infer<typeof SubjectTutorOutputSchema>;
 
 export async function subjectTutor(
