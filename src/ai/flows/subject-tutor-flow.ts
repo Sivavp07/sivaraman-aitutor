@@ -20,8 +20,11 @@ const SubjectTutorInputSchema = z.object({
 });
 type SubjectTutorInput = z.infer<typeof SubjectTutorInputSchema>;
 
-const SubjectTutorOutputSchema = z.string().describe("The AI's response.");
-type SubjectTutorOutput = z.infer<typeof SubjectTutorOutputSchema>;
+const SubjectTutorOutputSchema = z.object({
+  text: z.string().optional().describe('The textual response from the AI tutor.'),
+  imageUrl: z.string().optional().describe('The data URI of a generated image, if one was requested.'),
+});
+export type SubjectTutorOutput = z.infer<typeof SubjectTutorOutputSchema>;
 
 export async function subjectTutor(
   input: SubjectTutorInput
@@ -29,11 +32,30 @@ export async function subjectTutor(
   return subjectTutorFlow(input);
 }
 
+const createImage = ai.defineTool(
+  {
+    name: 'createImage',
+    description: 'Creates an image from a text description. Use this when the user asks for a visual representation, drawing, or image.',
+    inputSchema: z.string().describe('A detailed description of the image to create.'),
+    outputSchema: z.string().describe('A data URI of the generated image.'),
+  },
+  async (prompt) => {
+    const { media } = await ai.generate({
+      model: 'googleai/imagen-4.0-fast-generate-001',
+      prompt,
+    });
+    return media.url;
+  }
+);
+
 const prompt = ai.definePrompt({
   name: 'subjectTutorPrompt',
   input: {schema: SubjectTutorInputSchema},
-  output: {format: 'text'},
+  output: {schema: SubjectTutorOutputSchema},
+  tools: [createImage],
   prompt: `You are an expert tutor in {{{subject}}}. Your role is to help the user understand concepts and answer their questions about this subject.
+
+You can also generate images if the user asks for a visual aid, a diagram, or a drawing. To do this, use the 'createImage' tool.
 
 You must only answer questions related to {{{subject}}}. If the user asks about a different topic, you must politely decline and remind them that you can only help with {{{subject}}}.
 
@@ -44,7 +66,8 @@ Here is the conversation history:
 
 User's new question: {{{question}}}
 
-Your response should be helpful, encouraging, and focused on the subject of {{{subject}}}.`,
+Your response should be helpful, encouraging, and focused on the subject of {{{subject}}}.
+If you use the 'createImage' tool, put the resulting data URI in the 'imageUrl' field of your response. You can also provide accompanying text in the 'text' field. If you are only providing text, just use the 'text' field.`,
 });
 
 const subjectTutorFlow = ai.defineFlow(

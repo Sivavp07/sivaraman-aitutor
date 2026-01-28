@@ -44,13 +44,14 @@ export function Chatbot() {
     }
     
     try {
+      const historyForApi = messages.map(m => ({ role: m.role, message: m.message }));
       const response = await askTutor({
         subject,
-        history: messages,
+        history: historyForApi,
         question,
       });
 
-      const aiMessage: ChatMessage = { role: 'model', message: response };
+      const aiMessage: ChatMessage = { role: 'model', message: response.text || "", imageUrl: response.imageUrl };
       setMessages([...currentMessages, aiMessage]);
 
     } catch (error) {
@@ -59,7 +60,6 @@ export function Chatbot() {
         description: "An unexpected error occurred. Please try again.",
         variant: "destructive",
       });
-      setMessages(messages);
     } finally {
       setIsLoading(false);
     }
@@ -115,7 +115,12 @@ export function Chatbot() {
                     </Avatar>
                 )}
                 <div className={cn("rounded-lg px-4 py-2 max-w-[80%]", chat.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted')}>
-                    <p className="text-sm whitespace-pre-wrap">{chat.message}</p>
+                    {chat.message && <p className="text-sm whitespace-pre-wrap">{chat.message}</p>}
+                    {chat.imageUrl && (
+                        <div className="mt-2">
+                            <img src={chat.imageUrl} alt="Generated content" className="rounded-lg max-w-full h-auto" />
+                        </div>
+                    )}
                 </div>
                  {chat.role === 'user' && (
                     <Avatar className="h-8 w-8">
